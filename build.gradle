@@ -26,6 +26,7 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-opentelemetry-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation "io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0:2.21.0-alpha"
 }
 
 tasks.named('test') {

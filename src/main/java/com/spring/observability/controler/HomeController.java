@@ -1,0 +1,33 @@
+package com.spring.observability.controler;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HomeController {
+	private static final Logger log = LoggerFactory.getLogger(HomeController.class);
+
+	@GetMapping("/")
+	public String home() {
+		log.info("Home endpoint called");
+		return "Hello World!";
+	}
+
+	@GetMapping("/greet/{name}")
+	public String greet(@PathVariable String name) {
+		log.info("Greeting user: {}", name);
+		simulateWork();
+		return "Hello, " + name + "!";
+	}
+
+	private void simulateWork() {
+		try {
+			Thread.sleep(50);
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+		}
+	}
+}
